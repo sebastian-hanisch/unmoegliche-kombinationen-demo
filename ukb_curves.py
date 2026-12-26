@@ -1,7 +1,7 @@
 """PD, ICE und ALE (eigene Implementierungen, kein Paket) und die Wahrheitskurven der bekannten Funktion in geschlossener Form.
 
-* **Partielle Abhängigkeit (PD):** mittelt die Vorhersage über die Randverteilung der übrigen Merkmale, indem der Vorlauf für **alle** Zeilen auf den Gitterwert gesetzt wird (Friedman 2001; Definition in Goldstein u. a. 2015 und Apley/Zhu 2020).
-* **ICE:** dieselbe Kurve je Zeile; die PD ist ihr Mittel (Goldstein u. a. 2015, S. 5). **ALE:** Summe bedingter lokaler Differenzen über Fächer der Quantile (Apley/Zhu 2020).
+* **Partielle Abhängigkeit (PD):** mittelt die Vorhersage über die Randverteilung der übrigen Merkmale, indem der Vorlauf für **alle** Zeilen auf den Gitterwert gesetzt wird (Friedman 2001, zitiert nach Goldstein u. a. 2015 und Apley/Zhu 2020).
+* **ICE:** dieselbe Kurve je Zeile; die PD ist ihr Mittel (Goldstein u. a. 2015, Abschnitt 3.1). **ALE:** Summe bedingter lokaler Differenzen über Fächer der Quantile (Apley/Zhu 2020).
 * **Wahrheit je Funktional:** die PD der wahren Funktion μ, die ALE von μ (Integral der bedingten Ableitung, Apley/Zhu 2020 Satz 1) und der **reale Effekt** (Mittel von μ über die Zeilen, in denen der Vorlauf vorkommt) sind drei verschiedene Zahlen.
 Kurven werden relativ zum ersten Gitterpunkt (Vorlauf 2) angegeben (`anstieg`)."""
 

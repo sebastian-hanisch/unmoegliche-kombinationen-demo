@@ -51,13 +51,13 @@ GRENZEN_MARKDOWN = """
 | **Kurvenabweichung und Anstieg** | Betragsmaß ist die mittlere Abweichung der Kurve über die Punkte 3 bis 6 und der Anstieg von Vorlauf 2 auf 5; ein Rangmaß der Kurven wäre trivial (alle Kurven sind monoton). | Rangmaße der Wichtigkeit: andere Demo |
 | **Ursache nicht untersucht** | Warum ein Modell auf unmöglichen Zeilen einen Effekt erfindet (Baumform, Extrapolationsregel), ist nicht untersucht; Deutungen stehen als Deutung da. | Ursache |
 | **Zählungen aus Zufalls-Seeds, eine Plattform** | Aussagen als Spanne über Gruppen. Gemessen unter Windows mit Python 3.14; Linux-Lauf (Docker, Python 3.12) am 2026-11-20 grün. | - |
-| **Nutzen von PD, ICE und ALE** | In den gelesenen Quellen gab es keine Messung, ob PD, ICE oder ALE in Betrieb, Logistik oder Recht zu besseren Entscheidungen führen; hier wird nichts dazu behauptet. Ob Menschen mit solchen Kurven besser entscheiden, zeigt diese Seite nicht; siehe die Lehrseite zu Menschenstudien. | nicht belegt |
+| **Nutzen von PD, ICE und ALE** | In den gelesenen Quellen gab es keine Messung, ob PD, ICE oder ALE in Betrieb, Logistik oder Recht zu besseren Entscheidungen führen; hier wird nichts dazu behauptet. Ob Menschen mit solchen Kurven besser entscheiden, zeigt diese Seite nicht. | nicht belegt |
 """
 
 MATHE_BLOECKE = [
-    (r"""**Partielle Abhängigkeit (PD).** Den Vorlauf für alle Zeilen auf $z$ setzen und mitteln (Friedman 2001; Definition in Goldstein u. a. 2015 und Apley/Zhu 2020):""",
+    (r"""**Partielle Abhängigkeit (PD).** Den Vorlauf für alle Zeilen auf $z$ setzen und mitteln (Friedman 2001, zitiert nach Goldstein u. a. 2015 und Apley/Zhu 2020):""",
      r"""\mathrm{PD}(z) \;=\; \frac{1}{n}\sum_{i=1}^{n} f\bigl(z,\, x_{\setminus v}^{(i)}\bigr)"""),
-    (r"""**ICE** ist der Summand je Zeile, die PD ihr Mittel (Goldstein u. a. 2015, S. 5). **ALE** summiert bedingte lokale Differenzen (Apley/Zhu 2020) und zentriert; für die wahre Funktion $\mu$ (in der Formel steht $f$; für die wahre Funktion ist $f = \mu$) gilt (Satz 1 dort) bis auf die additive Konstante der Zentrierung die Form mit der bedingten Ableitung:""",
+    (r"""**ICE** ist der Summand je Zeile, die PD ihr Mittel (Goldstein u. a. 2015, Abschnitt 3.1). **ALE** summiert bedingte lokale Differenzen (Apley/Zhu 2020) und zentriert; für die wahre Funktion $\mu$ (in der Formel steht $f$; für die wahre Funktion ist $f = \mu$) gilt (Satz 1 dort) bis auf die additive Konstante der Zentrierung die Form mit der bedingten Ableitung:""",
      r"""\mathrm{ALE}(z) \;=\; \int_{z_0}^{z} \mathbb{E}\!\left[\frac{\partial f}{\partial v}\,\Big|\, v = t\right] dt"""),
     (r"""**Der reale Effekt** mittelt nur über die Zeilen, in denen der Vorlauf vorkommt (Export und Umschlag). Weil Import und Leer (Anteil $p_0$) flach sind, gilt exakt""",
      r"""\mathrm{PD}(z) - \mathrm{PD}(z_0) \;=\; (1 - p_0)\,\bigl(\mathrm{real}(z) - \mathrm{real}(z_0)\bigr)"""),
@@ -65,10 +65,10 @@ MATHE_BLOECKE = [
      r"""0{,}30 \ln\frac{4{,}85}{2{,}3} + 0{,}25 \ln\frac{4{,}3}{1{,}9} \;=\; 0{,}42801"""),
 ]
 MATHE_SCHLUSS = ("**Vollständigkeit:** der Formelblock ist ein vollständiges Modell der Kurven (Definitionen und die geschlossene Wahrheit); die Implementierung (Intervalle aus Quantilen, Zentrierung der ALE) steht in `ukb_curves.py` "
-                 "und ist gegen Brüche, das Integral der bedingten Ableitung und eine Handrechnung geprüft. Das erste Intervall der ALE enthält alle Zeilen mit Vorlauf 0 und verschiebt sie auf eine obere Kante größer als 0: dort fragt auch die ALE eine unmögliche Kombination.")
+                 "und ist gegen Brüche, das Integral der bedingten Ableitung und eine Handrechnung geprüft. Das erste Intervall der ALE enthält alle Zeilen mit Vorlauf 0 und verschiebt sie auf eine obere Kante größer als 0: dort fragt auch die ALE eine unmögliche Kombination. "
+                 "Abweichungen von den gelesenen Arbeiten: hier wird an frischen Auswertungszeilen gemittelt (dort an den Trainingszeilen), und die ALE ist über das Mittel der beiden Intervallgrenzen zentriert (Apley/Zhu, Gleichung 16: rechte Grenze); das verschiebt die Kurve um eine Konstante, die Anstiege bleiben gleich. Zwischen den Intervallgrenzen wird hier linear interpoliert (Gleichung 15: im Intervall konstant).")
 
 LITERATUR = """
-**Literatur** (Stufe W = im Wortlaut gelesen). Apley, Zhu 2020 (ALE): Gleichungen 1, 2 und 6, Satz 1, Bemerkung 1 (S. 6), Beispiele 1 und 2, Abschnitt zu den Rechenkosten, W. Goldstein u. a. 2015 (ICE): S. 4 und 5, W.
-Nicht im Wortlaut gelesen: Friedman 2001 (Scan ohne Textebene; die PD-Definition steht in den beiden gelesenen Arbeiten), Hooker, Mentch, Zhou (nur über Kumar u. a. referiert), Molnar (Zusammenfassung).
-Vorbilder für nachrechenbare Vergleiche: XAI-Bench, OpenXAI, Hooker u. a.; **neu ist hier keine Aussage, nur die nachrechenbare Vorführung mit Zähleinheiten und Orakeln.**
+**Literatur** (im Wortlaut gelesen, jeweils in der arXiv-Fassung). Apley, Zhu (arXiv:1612.08468v2; Zeitschriftenfassung 2020) zur ALE: Gleichungen 1, 2, 6, 15 und 16, Satz 1, Bemerkung 1, Beispiele 1 und 2, Abschnitt zu den Rechenkosten. Goldstein u. a. (arXiv:1309.6392v2; Zeitschriftenfassung 2015) zur ICE: Abschnitte 2.2 und 3.1.
+Die partielle Abhängigkeit stammt von Friedman (2001) und wird hier nach diesen beiden Arbeiten zitiert. **Neu ist hier keine Aussage, nur die nachrechenbare Vorführung mit Zähleinheiten und Orakeln.**
 """

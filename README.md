@@ -5,7 +5,7 @@
 
 Diese Demo gehört zur Reihe „Beitrag und Beleg“ (Modelle verstehen) in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ und ist ohne die übrigen Demos der Reihe lesbar.
 Sie zeigt, was die **partielle Abhängigkeit (PD)**, die **ICE-Kurve** und die **ALE** (akkumulierte lokale Effekte) fragen, wenn eine Kombination in den Daten nie vorkommt. Das Vehikel ist **erfunden**: ein Container-Generator (Verweilzeit; Art, Kunde, Zollhalt, Wochenende, Vorlauf und ein Rauschmerkmal, die Verweilzeit folgt einer bekannten Formel), in dem in der Standardeinstellung bei 45 % aller Container (Import und Leer) nie ein Vorlauf vorkommt. **Vorlauf** ist die Zeit in Tagen bis zur Schiffsabfahrt (nur Export und Umschlag haben einen); **Verweilzeit** ist die Zeit in Tagen von der Ankunft eines Containers im Hafen bis zur Abholung, so wie in `verweilzeit-demo`, aus der der Generator kopiert ist.
-**Es gibt keine reale Datenquelle**; in den gelesenen Quellen gab es keine Messung, ob PD, ICE oder ALE in Betrieb, Logistik oder Recht zu besseren Entscheidungen führen. Gezählt werden Zeilen und Zufalls-Seeds; was die Zahlen für einen Betrieb heißen, wird hier nicht behauptet. Ob Menschen mit solchen Kurven besser entscheiden, zeigt diese Seite nicht; siehe die Lehrseite zu Menschenstudien.
+**Es gibt keine reale Datenquelle**; in den gelesenen Quellen gab es keine Messung, ob PD, ICE oder ALE in Betrieb, Logistik oder Recht zu besseren Entscheidungen führen. Gezählt werden Zeilen und Zufalls-Seeds; was die Zahlen für einen Betrieb heißen, wird hier nicht behauptet. Ob Menschen mit solchen Kurven besser entscheiden, zeigt diese Seite nicht.
 
 ## Kernfrage
 
@@ -32,6 +32,7 @@ Der Vorlauf ist bei Import und Leer immer 0 (Anteile 0,35 und 0,10), bei Export 
 
 * **PD** (eigene Implementierung): den Vorlauf für **alle** Zeilen auf den Gitterwert setzen und mitteln. **ICE:** dieselbe Kurve je Zeile; die PD ist ihr Mittel. **ALE:** Intervalle aus Quantilen (K = 20 angefordert; wegen der vielen Nullen bleiben 11 bis 12 Intervalle, siehe [K8]), je Intervall die Differenzen an den Intervallgrenzen mitteln, aufsummieren, zentrieren; das erste Intervall enthält alle Zeilen mit Vorlauf 0. **Wahrheit:** PD und realer Effekt der bekannten Funktion in geschlossener Form, ALE als Integral der bedingten Ableitung (Gauß-Legendre).
 * **Modellklassen** (scikit-learn, eingefroren): Boosting (150 Bäume, Tiefe 3), Random Forest (100 Bäume), Netz (16 Einheiten, auf R² gegen μ abgestimmt), lineares Modell; Hyperparameter fest. **Zähleinheiten:** Zeilen, Zufalls-Seeds (je Zufalls-Seed ein Trainingssatz und 3 000 frische Auswertungszeilen; ICE-Anstiege und flache Kurven an den ersten 2 000 davon, siehe [K6]), Auswertungspunkte der ALE (Kanten der Intervalle), Gruppen (6 bzw. 4 getrennte Zufalls-Seeds); Aussagen über Verhältnisse und Anteile sind **Spannen über fünf Gruppen**. Live in der App: exakte Anteile, die Wahrheitskurven, das lineare Modell (kleinste Quadrate); eingefroren: Boosting, Random Forest, Netz und alle Gruppenmittel (`tools/ukb_make_grid.py`, `--check`, `--zweit`).
+* **Abweichungen von den gelesenen Arbeiten:** PD, ICE und ALE werden hier an frischen Auswertungszeilen gerechnet; Apley/Zhu (Gleichungen 2 und 15) und Goldstein u. a. (Abschnitt 2.2) mitteln über die Trainingszeilen. Die ALE wird hier über das Mittel der beiden Intervallgrenzen zentriert, Apley/Zhu (Gleichung 16) zentrieren über den Wert an der rechten Grenze; dadurch unterscheiden sich die Kurven um eine Konstante, die Anstiege bleiben gleich. An den Gitterpunkten zwischen zwei Intervallgrenzen wird die ALE hier linear interpoliert; der Schätzer aus Gleichung 15 ist im Intervall konstant.
 
 ## Befunde (gemessen, keine Behauptungen)
 
@@ -75,7 +76,7 @@ Messungen dieser README, die **nicht** im Test stehen: die Vergleichswerte der V
 | **Kurvenabweichung und Anstieg** | Betragsmaß ist die mittlere Abweichung der Kurve über die Punkte 3 bis 6 und der Anstieg von Vorlauf 2 auf 5; ein Rangmaß der Kurven wäre trivial (alle Kurven sind monoton). | Rangmaße der Wichtigkeit: andere Demo |
 | **Ursache nicht untersucht** | Warum ein Modell auf unmöglichen Zeilen einen Effekt erfindet (Baumform, Extrapolationsregel), ist nicht untersucht; Deutungen stehen als Deutung da. | Ursache |
 | **Zählungen aus Zufalls-Seeds, eine Plattform** | Aussagen als Spanne über Gruppen. Gemessen unter Windows mit Python 3.14; Linux-Lauf (Docker, Python 3.12) am 2026-11-20 grün. | - |
-| **Nutzen von PD, ICE und ALE** | In den gelesenen Quellen gab es keine Messung, ob PD, ICE oder ALE in Betrieb, Logistik oder Recht zu besseren Entscheidungen führen; hier wird nichts dazu behauptet. Ob Menschen mit solchen Kurven besser entscheiden, zeigt diese Seite nicht; siehe die Lehrseite zu Menschenstudien. | nicht belegt |
+| **Nutzen von PD, ICE und ALE** | In den gelesenen Quellen gab es keine Messung, ob PD, ICE oder ALE in Betrieb, Logistik oder Recht zu besseren Entscheidungen führen; hier wird nichts dazu behauptet. Ob Menschen mit solchen Kurven besser entscheiden, zeigt diese Seite nicht. | nicht belegt |
 
 ## Bewusst nicht enthalten / nicht gemessen
 
@@ -105,7 +106,12 @@ Handbeispiele in Brüchen (`test_handbeispiele.py`), Orakel mit anderem Rechenwe
 
 ## Quellen
 
-Stufe W = im Wortlaut gelesen. **W:** Apley, Zhu 2020 (ALE): Gleichungen 1, 2 und 6, Satz 1, Bemerkung 1 (S. 6), Beispiele 1 und 2, Abschnitt zu den Rechenkosten; Goldstein u. a. 2015 (ICE), S. 4 und 5. **Nicht gelesen:** Friedman 2001 (Scan ohne Textebene; die PD-Definition steht in den beiden gelesenen Arbeiten), Hooker, Mentch, Zhou (nur über Kumar u. a. referiert), Molnar (Zusammenfassung). Vorbilder: XAI-Bench, OpenXAI, Hooker u. a.; neu ist keine Aussage, nur die nachrechenbare Vorführung.
+Im Wortlaut gelesen, jeweils in der arXiv-Fassung:
+
+* D. W. Apley, J. Zhu, „Visualizing the Effects of Predictor Variables in Black Box Supervised Learning Models“, [arXiv:1612.08468v2](https://arxiv.org/abs/1612.08468) (Zeitschriftenfassung 2020, hier nicht gelesen): Gleichungen 1, 2, 6, 15 und 16, Satz 1, Bemerkung 1, Beispiele 1 und 2, Abschnitt zu den Rechenkosten.
+* A. Goldstein, A. Kapelner, J. Bleich, E. Pitkin, „Peeking Inside the Black Box: Visualizing Statistical Learning with Plots of Individual Conditional Expectation“, [arXiv:1309.6392v2](https://arxiv.org/abs/1309.6392) (Zeitschriftenfassung 2015, hier nicht gelesen): Abschnitte 2.2 und 3.1.
+
+Die partielle Abhängigkeit stammt von Friedman (2001) und wird hier nach diesen beiden Arbeiten zitiert. Neu ist hier keine Aussage, nur die nachrechenbare Vorführung.
 
 ## Lokal ausführen
 
